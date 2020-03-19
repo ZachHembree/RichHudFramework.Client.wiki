@@ -33,6 +33,16 @@ public sealed class MainModClass : MySessionComponentBase
         and it is now safe to start using the framework.*/
     }
 
+    public override void Draw()
+    {
+        if (RichHudClient.Registered)
+        {
+            /* If you need to update framework members externally, then 
+            you'll need to make sure you don't start updating until your
+            mod client has been registered. */
+        }
+    }
+
     private void ClientReset()
     {
         /* At this point, your client has been unregistered and all of 
