@@ -44,12 +44,10 @@ If you prefer, you can find the completed code for each part in this tutorial [h
 	Declare a new class deriving from WindowBase. All HUD element base classes require a parent element (IHudParent) to be passed into the constructor, so we'll need to add a parameter for that to our constructor as well.
  
 	```csharp
-	...
 	internal class TextEditor : WindowBase
 	{
 	    public TextEditor(IHudParent parent = null) : base(parent)
 	    { }
-	    ...
 	}
 	```
 2. #### Create a Customized TextBox:
