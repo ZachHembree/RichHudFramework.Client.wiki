@@ -57,6 +57,6 @@ public sealed class MainModClass : MySessionComponentBase
     }
 }
 ```
-In most cases, you wont be using the ClientReset callback; everything is automatically purged on when UnloadData() is called anyway. Its primary purpose is just to let you know if it's closed unexpectedly for the reasons stated above.
+In most cases, you wont be using the ClientReset callback; everything is automatically purged when UnloadData() is called anyway. Its primary purpose is just to let you know if it's closed unexpectedly for the reasons stated above.
 
 If you're designing your mod to be reloadable during the game session, then you can use RichHudClient.Reset() to reset the client before reinitializing your mod.
