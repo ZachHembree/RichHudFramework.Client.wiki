@@ -1,4 +1,3 @@
-# Example Main Class
 Before you get started making mods with this framework, you'll need to do the following:
 
  1. Install the client:
