@@ -1,0 +1,53 @@
+# Example Main Class
+Before you get started making mods with this framework, you'll need to do the following:
+
+ 1. Install the client:
+	 * Pull a copy of [RichHudFramework.Client]([https://github.com/ZachHembree/RichHudFramework.Client](https://github.com/ZachHembree/RichHudFramework.Client)) and copy the Shared and Client folders to /{ModName}/Data/Scripts/{ModName}/RichHudFramework. That last folder isn't strictly necessary; it's just there to keep everything organized.
+	 
+ 2. Have the client initialized from your main class:
+	 * Add the RichHudFramework.Client namespace with a using statement and call RichHudClient.Init() on session Init. You could technically initialize the client as early as LoadData() but RichHudMaster won't respond until Init() is called.
+	 
+ 3. Subscribe to RichHudMaster:
+	 * Get a copy of the server (RichHudMaster) either by subscribing to it in the [workshop]([https://steamcommunity.com/workshop/filedetails/?id=1965654081](https://steamcommunity.com/workshop/filedetails/?id=1965654081)) or by pulling the [repo]([https://github.com/ZachHembree/RichHudFramework.Master](https://github.com/ZachHembree/RichHudFramework.Master)) and installing it manually. Once you've published your mod to the workshop you'll need to add the workshop version of the server to your mod's dependency list.
+	 
+	 * Before you ask, no it doesn't matter in which order the server and your mod are loaded.
+	 
+If you're basing your main class on MySessionComponent, then it should look something like this:
+```csharp
+using RichHudFramework.Client;
+using VRage.Game;
+using VRage.Game.Components;
+
+// It doesn't matter whether or not this class is being updated; it simply wasn't
+// required for this example.
+[MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
+public sealed class MainModClass : MySessionComponentBase
+{
+    public override void Init(MyObjectBuilder_SessionComponent sessionComponent)
+    {
+        RichHudClient.Init(DebugName, HudInit, ClientReset);
+    }
+
+    private void HudInit()
+    {
+        /*Your mod has been successfully registered with RichHudMaster
+        and it is now safe to start using the framework.*/
+    }
+
+    private void ClientReset()
+    {
+        /* At this point, your client has been unregistered and all of 
+        your framework members will stop working.
+		
+        This will be called in one of three cases:
+        1) The game session is unloading.
+        2) An unhandled exception has been thrown and caught on either the client
+        or on master.
+        3) RichHudClient.Reset() has been called manually.
+        */
+    }
+}
+```
+In most cases, you wont be using the ClientReset callback; everything is automatically purged on when UnloadData() is called anyway. Its primary purpose is just to let you know if it's closed unexpectedly for the reasons stated above.
+
+If you're designing your mod to be reloadable during the game session, then you can use RichHudClient.Reset() to reset the client before reinitializing your mod.
