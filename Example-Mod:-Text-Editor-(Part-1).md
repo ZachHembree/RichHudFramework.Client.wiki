@@ -50,6 +50,7 @@ If you prefer, you can find the completed code for each part in this tutorial [h
 	    { }
 	}
 	```
+	Most of the time you'll be assigning the parent element via the constructor, but in some cases, you'll find yourself needing to instantiate an element before its parent, and in those cases, you can just pass in null.
 2. #### Create a Customized TextBox:
 	Next, we'll be declaring a custom TextBox class. We could just use the TextBox as it is, but we'll be adding scrollbars later on, and doing that inside the main window class would get a bit messy.
     ```csharp
