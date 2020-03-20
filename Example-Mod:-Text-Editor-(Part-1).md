@@ -134,7 +134,8 @@ If you prefer, you can find the completed code for each part in this tutorial [h
 	```
 	Oh, and if you were wondering what it would look like if we left all the colors at their defaults...
 ![enter image description here](https://i.imgur.com/WHSwN0O.png)
-UX at its finest, no?
+
+	UX at its finest, no?
 
 5. #### Instantiate the Window:
 	We're almost done; all we need to do now is instantiate our editor in our main class. For the sake of simplicity, we'll be using the [example main class](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Main-Class) as a template.
