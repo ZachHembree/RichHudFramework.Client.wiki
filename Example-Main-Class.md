@@ -6,8 +6,10 @@ Before you get started making mods with this framework, you'll need to do the fo
  2. Have the client initialized from your main class:
 	 * Add the RichHudFramework.Client namespace with a using statement and call RichHudClient.Init() on session Init. You could technically initialize the client as early as LoadData() but RichHudMaster won't respond until Init() is called.
 	 
- 3. Subscribe to RichHudMaster:
-	 * Get a copy of the server (RichHudMaster) either by subscribing to it in the [workshop](https://steamcommunity.com/workshop/filedetails/?id=1965654081) or by pulling the [repo](https://github.com/ZachHembree/RichHudFramework.Master) and installing it manually. Once you've published your mod to the workshop you'll need to add the workshop version of the server to your mod's dependency list.
+ 3. Add RichHudMaster to your mod list:
+	 * Get a copy of the server (RichHudMaster) either by subscribing to it in the [workshop](https://steamcommunity.com/workshop/filedetails/?id=1965654081) or by pulling the [repo](https://github.com/ZachHembree/RichHudFramework.Master) and installing it manually. 
+
+	 * Once you've published your mod to the workshop you'll need to add the workshop version of the server to your mod's dependency list.
 	 
 	 * Before you ask, no it doesn't matter in which order the server and your mod are loaded.
 	 
