@@ -54,7 +54,6 @@ If you prefer, you can find the completed code for each part in this tutorial [h
 2. #### Create a Customized TextBox:
 	Next, we'll be declaring a custom TextBox class. We could just use the TextBox as it is, but we'll be adding scrollbars later on, and doing that inside the main window class would get a bit messy.
     ```csharp
-    ...
     // When creating new HUD elements, you'll almost always be deriving from
     // HudElementBase.
     private class ScrollableTextBox : HudElementBase
@@ -83,7 +82,6 @@ If you prefer, you can find the completed code for each part in this tutorial [h
             };
         }
     }
-    ...
     ```
 	At this point, you might be wondering "hey, didn't you forget to set the position?" Good question, and no, no I did not!
 	
@@ -91,10 +89,10 @@ If you prefer, you can find the completed code for each part in this tutorial [h
 	
 	To get an element's absolute position you can just find the sum of the Origin and Offset properties or check the Position property, but most of the time, you won't need to know an element's exact location. Most of the time, you'll be working exclusively with Offset.
 
-3. #### Add the TextBox to the window:
-	Now that's done we can add our new text box to the editor window. WindowBase is a little more complicated than HudElementBase; it already has three member elements: the header, body and the border. We could just parent our text box to the window itself, but then we'd have to start positioning things manually and I'd like to avoid that as long as possible.
+3. #### Add the TextBox to the Window:
+	Now that's done, we can add our new text box to the editor window. WindowBase is a little more complicated than HudElementBase; it already has three member elements: the header, body and the border. We could just parent our text box to the window itself, but then we'd have to start positioning things manually and I'd like to avoid that as long as possible.
 
-	The body seems like a good candidate, if I parent the TextBox to that, all I'll need to do is set the DimAlignment to match its size.
+	The body seems like a good candidate; if I parent the TextBox to that, all I'll need to do is set the DimAlignment to match its size.
 	```csharp
     private readonly ScrollableTextBox textBox;
 
