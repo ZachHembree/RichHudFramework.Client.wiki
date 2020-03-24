@@ -13,8 +13,9 @@ using VRage.Game.Components;
 using VRage.Input;
 using VRageMath;
 ```
+### Steps:
 
- 1. #### Toggle bind:
+ 1. #### Add Keybind:
 	Before we can start adding key binds, we're going to need to register a bind group. Binds within the same group cannot use the same keys or have the same name, and for that reason, the methods for registering binds won't allow you to register binds that conflict with any that are already registered.
 
 	It is technically possible to create more than one bind with the same key combination by using the TrySetCombo() method in IBind, but only one bind with that combo will actually work.
