@@ -163,7 +163,7 @@ using VRageMath;
 	
 	ITextBoard.TextOffset controls the position of the text contained by the text element w/respect to that element's center, and any characters placed outside the element by the offset will be clipped. By default, a text offset of (0,0) will place the upper left-hand corner of the text in the upper left-hand corner of the text box. Setting a negative/positive X-offset would move the text left/right; setting a negative/positive Y-offset would move the text down/up. 
 
-	Accordingly, if you wanted to move the rightmost portion of the text to the leftmost side of the text box, you'd set an X-offset of -(TextSize.X - Size.X), and in order to avoid moving the text too far left, you'd want to ensure that offset is never greater than 0.
+	Accordingly, if you wanted to align the rightmost section of text with the right side of the text box, you'd set an X-offset of -(TextSize.X - Size.X), and in order to avoid moving the text too far left, you'd want to ensure that offset is never greater than 0.
 	
 	```csharp
 	protected override void HandleInput()
