@@ -1,4 +1,4 @@
-In [part 1](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Mod:-Text-Editor-(Part-1)), we created an interactable windowed textbox. In this part, we're going to build on that by adding adding a keybind to toggle the window and by adding scrollbars to our text box.
+In [part 1](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Mod:-Text-Editor-(Part-1)), we created a windowed textbox. In this part, we're going to build on that by adding a keybind to toggle the window and by adding scrollbars to our text box.
 
 #### Namespaces Used:
 ```csharp
@@ -15,7 +15,7 @@ using VRageMath;
 ```
 
  1. #### Toggle bind:
-	Before we can start adding key binds, we're going to need to register a bind group. Binds within the same group cannot use the same keys or have the same name, and for that reason, the methods for registering binds wont actually allow you to register binds that conflict with any that are already registered.
+	Before we can start adding key binds, we're going to need to register a bind group. Binds within the same group cannot use the same keys or have the same name, and for that reason, the methods for registering binds won't allow you to register binds that conflict with any that are already registered.
 
 	It is technically possible to create more than one bind with the same key combination by using the TrySetCombo() method in IBind, but only one bind with that combo will actually work.
 	```csharp
@@ -61,7 +61,7 @@ using VRageMath;
 	F1 is already bound to the in-game help menu, but we can get around that by requiring chat to be open first, and since the cursor is only available while chat is open, it actually works out pretty nicely.
  2. #### Add Scrollbars and Update Member Styling:
 	
-	Last time, we didn't have to worry about manually sizing or positioning our UI elements, but this time we need to make room for the scrollbars by aligning the textbox to the top left corner and making it just a little bit smaller. To do that, we're going to be using the ParentAlignment property to reposition the text box, and in the next part we'll be manually resizing the textbox by overriding the Layout() method instead of using DimAlignment.
+	Last time, we didn't have to worry about manually sizing or positioning our UI elements, but this time we need to make room for the scrollbars by aligning the textbox to the top left corner and making it just a little bit smaller. To do that, we're going to be using the ParentAlignment property to reposition the text box, and in the next part, we'll be manually resizing the textbox by overriding the Layout() method instead of using DimAlignment.
 	```csharp
 	private class ScrollableTextBox : HudElementBase
 	{
@@ -125,11 +125,11 @@ using VRageMath;
 	You may be wondering why I haven't changed the coloring for either of the scrollbars, and that would be because I happen to know that these elements were repurposed from the Rich HUD Terminal. That and it says "Designed to mimic the appearance of the scrollbars used in SE" in the class description, meaning that they've already been styled to fit in with the rest of the game's UI elements.
 	
  3. #### Manually Resize Text Box and Scrollbars:
-	Now it's time for the fun part; now we get to play wtih Layout(). Every type of HudElementBase has a Layout() method and a Draw() method. Both of these methods are called by MySessionComponentBase.Draw(), but Layout() is called first and and will be updated periodically for elements not being drawn, whereas Draw() is called after layout and is only called when the element and its parent elements have their Visible property set to true. If any parent element higher up in the heirarchy has Visible set to false, none of its child elements will draw.
+	Now it's time for the fun part; now we get to play with Layout(). Every type of HudElementBase has a Layout() method and a Draw() method. Both of these methods are called by MySessionComponentBase.Draw(), but Layout() is called first and will be updated periodically for elements not being drawn, whereas Draw() is called after layout and is only called when the element and its parent elements have their Visible property set to true. If any parent element higher up in the hierarchy has Visible set to false, none of its child elements will draw.
 
-	You should almost never use Draw(); that method should only be used if you're actually drawing a billboard manually. For everything else, whether you're updating the size or position of an element, use Layout().
+	You should seldom use Draw(); that method should only be used if you're drawing a billboard manually. For everything else, whether you're updating the size or position of an element, use Layout().
 
-	Now that's out of the way, lets get back to work. We're essentially doing what DimAlignment would've done internally, but with one exception: we need to subtract the width/height of the vertical/horizontal scrollbars from the textbox:
+	Now that's out of the way, let's get back to work. We're essentially doing what DimAlignment would've done internally, but with one exception: we need to subtract the width/height of the vertical/horizontal scrollbars from the textbox:
 	```csharp
 	protected override void Layout()
 	{
@@ -140,7 +140,7 @@ using VRageMath;
 	```
 	Nothing crazy, but we've just one more detail to take care of before we move onto handling the input from the scrollbars. While we set the size of the scrollbar elements themselves in the last section, we still need to adjust the size of their sliders. I don't know if you've noticed, but every scrollbar pretty much in every text editor/viewer ever resizes its text sliders in proportion to the amount of text that can fit on the screen/window, and I want ours to do the same.
 	
-	To accomplish that, we're going to need to need to be able to check the total size of the text in the text box, both inside and outside the bounds of the element, and to do that, we're going to need to access the text box's ITextBoard element. From there it's as simple as calculating the ratio between the text board's Size and and its TextSize and using that to scale the width and height of the horizontal and vertical scrollbar sliders respecitvely:
+	To accomplish that, we're going to need to be able to check the total size of the text in the text box, both inside and outside the bounds of the element, and to do that, we're going to need to access the text box's ITextBoard element. From there it's as simple as calculating the ratio between the text board's Size and its TextSize and using that to scale the width and height of the horizontal and vertical scrollbar sliders respectively:
 	```csharp
 	    ...
 	    // ITextBoard.Size returns the size of the text element as rendered
@@ -161,7 +161,7 @@ using VRageMath;
  4. #### Update Text Offset using Slider Positions:
 	Now that we've added the physical sliders, we're going to need to add some logic to convert the current value of those sliders into an actual text offset, but only when those sliders are being clicked.
 	
-	ITextBoard.TextOffset controls the position of the text contained by the text element w/respect to that element's center, and any characters placed outside the element by the offset will be clipped. By default, a text offset of (0,0) will place the upper left hand corner of the text in the upper left hand corner of the text box. Setting a negative/positive X-offset would move the text left.right; setting a negative/positive Y-offset would move the text up/down. 
+	ITextBoard.TextOffset controls the position of the text contained by the text element w/respect to that element's center, and any characters placed outside the element by the offset will be clipped. By default, a text offset of (0,0) will place the upper left-hand corner of the text in the upper left-hand corner of the text box. Setting a negative/positive X-offset would move the text left/right; setting a negative/positive Y-offset would move the text down/up. 
 
 	Accordingly, if you wanted to move the rightmost portion of the text to the leftmost side of the text box, you'd set an X-offset of -(TextSize.X - Size.X), and in order to avoid moving the text too far left, you'd want to ensure that offset is never greater than 0.
 	
