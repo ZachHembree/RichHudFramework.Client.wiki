@@ -162,7 +162,7 @@ using VRageMath;
  4. #### Update Text Offset using Slider Positions:
 	Now that we've added the physical sliders, we're going to need to add some logic to convert the current value of those sliders into an actual text offset, but only when those sliders are being clicked.
 	
-	ITextBoard.TextOffset controls the position of the text contained by the text element starting from the upper left hand corner (0,0), and any characters placed outside the element by the offset will be clipped. Setting a negative/positive X-offset would move the text left/right; setting a negative/positive Y-offset would move the text down/up. 
+	ITextBoard.TextOffset controls the position of the text within the text element, and any characters placed outside the element by the offset will be clipped. Setting a negative/positive X-offset would move the text left/right; setting a negative/positive Y-offset would move the text down/up. 
 
 	Accordingly, if you wanted to align the rightmost section of text with the right side of the text box, you'd set an X-offset of -(TextSize.X - Size.X), and of course, if Size.X > TextSize.X then that value would go positive and start moving text in the wrong direction.
 	
