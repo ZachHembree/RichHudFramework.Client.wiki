@@ -137,7 +137,7 @@ If you prefer, you can find the completed code for each part in this tutorial [h
 	UX at its finest, no?
 
 5. #### Instantiate the Window:
-	We're almost done; all we need to do now is instantiate our editor in our main class. For the sake of simplicity, we'll be using the [example main class](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Main-Class) as a template.
+	We're almost done; all we need to do now is instantiate the editor in our main class. For the sake of simplicity, we'll be using the [example main class](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Main-Class) as a template.
 	
 	HudMain.Root is the root parent element for all UI elements, including those registered in other mods. You could draw and update your HUD elements manually or create a custom root element, but that's beyond the scope of this tutorial.
 	
