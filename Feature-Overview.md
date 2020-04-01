@@ -1,4 +1,4 @@
-To make effective use of this framework, you'll need to have a fairly decent idea of how it all fits together. The following is a summary of the most important parts of this project.
+To make effective use of this framework, you'll need to have a fairly decent idea of how it all fits together. The following is a summary of the most important parts of this project:
 
 ### Text Rendering:  
 In the Rich HUD Framework, you can specify the font style, alignment, color and text size per-character. Well, technically for every string, but nothing is stopping you from making 1-character strings. Aside from, you know, common sense.
