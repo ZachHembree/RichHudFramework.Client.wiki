@@ -47,7 +47,7 @@ Default fonts:
 ### HUD Elements:
 There are two primary types used in creating the data structure used to organize and update UI elements: IHudParent and IHudNode. IHudParent is the simplest type capable of having child elements, but cannot be parented itself whereas IHudNode, an extension of IHudParent, can be parented. Most of the time, you won't be implementing these interfaces; you'll be basing your elements on HudElementBase, an extension of HudNodeBase (an implementation of IHudNode).
 
-Elements occurring earlier in the hierarchy will be drawn earlier (on the bottom) and elements that occur later will be drawn after them (on top). Child elements are drawn immediately after their parents, and as such, will draw on top of their parents, but not on top of elements occurring higher up and later in the hierarchy. 
+Elements occurring earlier in the hierarchy will be drawn earlier (toward the bottom) and elements that occur later will be drawn after them (toward the top). Child elements are drawn immediately after their parents, and as such, will draw on top of their parents, but not on top of elements occurring higher up and later in the hierarchy. 
 
 Input is updated in a similar manner, but with one exception: child input is updated immediately before that of their parent's. At first glance, reversing the order might seem a little odd, but in actuality it allows you to layer input in a way that is consistent with the way your UI will be drawn; you can build up input layers in the same way you'd layer visual elements.
 
