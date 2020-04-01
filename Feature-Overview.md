@@ -6,6 +6,16 @@ In the Rich HUD Framework, you can specify the font style, alignment, color and 
 * RichText: This is the primary type used to set/retrieve text from UI elements. It's essentially a list of strings each with a corresponding GlyphFormat instance. If you're looking to create large sections of text with complicated formatting, then this is probably a good place to start. 
 	* Strings are implicitly castable to this type. Any time unformatted text is added to an element, the element will default to the formatting specified by its Format property.
 	* Line alignment is determined by the first character in the line.
+	* Supports collection initializer syntax:
+
+	    ```csharp
+        GlyphFormat formattingA = new GlyphFormat(), formattingB = new GlyphFormat();
+        var text = new RichText()
+        {
+            {"Text using formattingA", formattingA}, {formattingB, "Text using formattingB\n"},
+            {"More text using formattingA", formattingA}
+        };
+	    ```
 
 	Most of the time, you won't be creating big, complicated collections of formatted strings. You'll likely just be adding/updating a single line of text without changing the formatting. In that case, you can just set the default formatting for the element once and just pass in a regular, unformatted string.
 	```csharp
