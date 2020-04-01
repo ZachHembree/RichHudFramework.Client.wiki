@@ -17,7 +17,7 @@ In the Rich HUD Framework, you can specify the font style, alignment, color and 
         };
 	    ```
 
-	Most of the time, you won't be creating big, complicated collections of formatted strings. You'll likely just be adding/updating a single line of text without changing the formatting. In that case, you can just set the default formatting for the element once and just pass in a regular, unformatted string.
+	But most of the time, you'll likely just be adding/updating a single line of text without changing the formatting. In that case, you can just set the default formatting for the element once and just pass in a regular, unformatted string.
 	```csharp
 	textElement.Format = new GlyphFormat(size: 2f, color: Color.Red);
 	textElement.Text = "Big Red Warning Text";
