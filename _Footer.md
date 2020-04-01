@@ -1,0 +1,1 @@
+[Continue to Part 2](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Mod:-Text-Editor-(Part-2))
