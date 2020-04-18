@@ -1,1 +1,1 @@
-Welcome to the RichHudFramework.Client wiki!
+This wiki is under construction. If you're looking for help on getting started with this framework, see the example links in the sidebar.
