@@ -16,13 +16,13 @@ using VRage.Game.Components;
 [MySessionComponentDescriptor(MyUpdateOrder.NoUpdate)]
 public sealed class MainModClass : MySessionComponentBase
 {
-    private static void bool fontsRegistered;
+    private static bool fontsRegistered;
 
 ...
     private void HudInit()
     {
         // If RHM or this client crashes and reloads, you could end up attempting
-        // to register the same font twice. The FontManager won't allow that, but
+        // to register the same font twice. The Font Manager won't allow that, but
         // it's pretty wasteful.
         if (!fontsRegistered)
         {
