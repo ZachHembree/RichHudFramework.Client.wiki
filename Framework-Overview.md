@@ -3,7 +3,7 @@ To make effective use of this framework, you'll need to have a fairly decent ide
 ### Text Rendering:  
 The text renderer allows you to specify font style, alignment, color, and text size per-character. Well, technically for every string, but nothing is stopping you from making 1-character strings. Aside from common sense, of course.
 
-* [RichText](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/RichText/RichText.cs): This type is primarily used to set/retrieve text from UI elements. It's essentially a reusable collection of StringBuilders, each with a corresponding [GlyphFormat](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/RichText/GlyphFormat.cs) field. If you're looking to create large sections of text with complicated formatting, then this is probably a good place to start. 
+* [RichText](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/RichText/RichText.cs): This type is primarily used to set/retrieve text from UI elements. It's essentially a reusable collection of StringBuilders, each with a corresponding [GlyphFormat](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/RichText/GlyphFormat.cs).
 	* Strings and StringBuilders are **implicitly castable** to this type. Any time unformatted text is assigned to a RichText field, a new RichText object will be instantiated. This is fine for initializing text fields in constructors, but if you're updating text in a loop, you're going to want to manage this a little more carefully.
 	* Line alignment is determined by the first character in the line.
 	* Supports collection initializer syntax:
