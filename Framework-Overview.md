@@ -1,4 +1,5 @@
 
+
 To make effective use of this framework, you'll need to have a fairly decent idea of how it all fits together. The following is an overview of its most important components.
 
 ### Text Rendering:  
@@ -87,8 +88,10 @@ The base type for every other UI element. It has no definite size, position, or 
 	 - [HudNodeBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudNodeBase.cs)
 The simplest parent-able UI element, but like parent base, it has no definite size or position. Aside from the addition of the LocalScale property that's pretty much all there is to it.
 		 - [HudSpaceNodeBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudSpaceNodeBase.cs)
-Implements [IReadOnlyHudSpaceNode](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementInterfaces/IReadOnlyHudSpaceNode.cs) and is the base type for nodes used to define a HUD Space. A HUD Space is a coordinate space defined by a Plane-To-World matrix transform that can be used to draw UI elements in world space with arbitrary matrix transforms. You can find more details [here](https://github.com/ZachHembree/RichHudFramework.Client/wiki/HUD-Spaces).
-		 
+Implements [IReadOnlyHudSpaceNode](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementInterfaces/IReadOnlyHudSpaceNode.cs) and is the base type for nodes used to define a HUD Space. A HUD Space is a coordinate space defined by a Plane-To-World matrix transform that can be used to draw UI elements in world space with arbitrary matrix transforms. You can find more information about HUD Spaces [here](https://github.com/ZachHembree/RichHudFramework.Client/wiki/HUD-Spaces).
+
+			The closest parent space node in the parent tree is the one that will be used by child elements on draw.
+
 		 - [HudElementBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudElementBase.cs)
 			 The simplest base type with definite size and position. This is the base class for most UI elements in the library, and that's probably true of anything you might make as well.
 			 
