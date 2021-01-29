@@ -1,6 +1,7 @@
 * [Home](https://github.com/ZachHembree/RichHudFramework.Client/wiki)
 * [Feature Overview](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Feature-Overview)
 * [Custom Fonts](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Custom-Fonts)
+* [HUD Spaces](https://github.com/ZachHembree/RichHudFramework.Client/wiki/HUD-Spaces)
 * Examples:
     * [Main Class](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Main-Class)
     * Text Editor:
