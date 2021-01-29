@@ -1,10 +1,10 @@
-To make effective use of this framework, you'll need to have a fairly decent idea of how it all fits together. The following is a summary of the most important parts of this project:
+To make effective use of this framework, you'll need to have a fairly decent idea of how it all fits together. The following is an overview of its most important components.
 
 ### Text Rendering:  
-In the Rich HUD Framework, you can specify the font style, alignment, color and text size per-character. Well, technically for every string, but nothing is stopping you from making 1-character strings. Aside from, you know, common sense.
+The text renderer allows you to specify font style, alignment, color, and text size per-character. Well, technically for every string, but nothing is stopping you from making 1-character strings. Aside from common sense, of course.
 
-* RichText: This is the primary type used to set/retrieve text from UI elements. It's essentially a list of strings each with a corresponding GlyphFormat instance. If you're looking to create large sections of text with complicated formatting, then this is probably a good place to start. 
-	* Strings are implicitly castable to this type. Any time unformatted text is added to an element, the element will default to the formatting specified by its Format property.
+* [RichText](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/RichText/RichText.cs): This type is primarily used to set/retrieve text from UI elements. It's essentially a reusable collection of StringBuilders, each with a corresponding [GlyphFormat](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/RichText/GlyphFormat.cs) field. If you're looking to create large sections of text with complicated formatting, then this is probably a good place to start. 
+	* Strings and StringBuilders are **implicitly castable** to this type. Any time unformatted text is assigned to a RichText field, a new RichText object will be instantiated. This is fine for initializing text fields in constructors, but if you're updating text in a loop, you're going to want to manage this a little more carefully.
 	* Line alignment is determined by the first character in the line.
 	* Supports collection initializer syntax:
 
@@ -23,23 +23,25 @@ In the Rich HUD Framework, you can specify the font style, alignment, color and 
 	textElement.Text = "Big Red Warning Text";
 	```
  
-* TextBuilder: It's kinda like a two-dimensional StringBuilder, but with fewer helper methods. Lines run along the X-axis, characters run along the Y-axis. This type is responsible for formatting the text of every element in this framework. Even when you're using an element's RichText property, you're using TextBuilder.
+* [ITextBuilder](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/Rendering/TextBuilderInterfaces/ITextBuilder.cs): It's essentially a jagged, two-dimensional StringBuilder, but with fewer helper methods. Lines run along the X-axis, characters run along the Y-axis. Every text element in the framework is backed by one of these. Even when you're using an element's RichText property, you're using TextBuilder.
 
-  * BuilderModes:
+    If you're planning on updating text in a loop, then you'll want to use this, either by directly appending to it or by setting its text with your own reusable StringBuilders and RichText objects.
+
+  * **BuilderModes:**
     * Unlined: No line breaks allowed, no text wrapping. If you add a line break, it'll just filter it out of the string.
-    * Lined: Lines separated by '\n'
-    * Wrapped: Lines separated by '\n' and wrap to the next line once the line width exceeds the width of the text element.
-   * By default, all text elements have their builder set to unlined. If you want to use multiple lines or if you want text wrapping, you'll need to change the builder mode.
-  * ILine: Contains both the list of formatted characters as well as the size of the line.
-    * IRichChar: Contains the size, position, format and associated character.
-	    * Note: Characters not currently being drawn will not have their position updated.
+    * Lined: Lines separated by **'\n'**
+    * Wrapped: Lines separated by **'\n'** and wrap to the next line once the line width exceeds the width of the text element.
+   * By default, all text elements have their builder set to **unlined**. If you want to use multiple lines or if you want text wrapping, you'll need to change the builder mode.
+  * [ILine](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/Rendering/TextBuilderInterfaces/ILine.cs): Contains both the list of formatted characters as well as the size of the line.
+    * [IRichChar](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/Rendering/TextBuilderInterfaces/IRichChar.cs): Contains the size, position, format and associated character.
+	    * **Note:** Characters on lines outside the visible range will not have their position updated.
 	
-* TextBoard: Extends TextBuilder. Every text element uses this type. By default, TextBoards will resize to fit their contents, but they can be configured to be manually resizable; any text that doesn't fit just won't render.
+* [ITextBoard](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/Rendering/TextBuilderInterfaces/ITextBoard.cs): Extends TextBuilder. Every text element uses this type. By default, TextBoards will resize to fit their contents, but they can be configured to be manually resizable; any text that doesn't fit just won't render.
 
 ### Font Management:
-This framework allows for the addition of custom fonts. You can find the font generator and instructions for it in the [supplied tools](not yet available). Custom fonts are shared by every mod using the framework. If you were so inclined, you could create a mod that was nothing more than a font pack for other mods to use.
+This framework allows for the addition of custom fonts. You can find the font generator and instructions for it [here](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Custom-Fonts). Custom fonts are shared by every mod using the framework. If you were so inclined, you could create a mod that was nothing more than a font pack for other mods to use.
 
-Default fonts:
+**Default fonts:**
 * Space Engineers default ("white")
 * Monospace
 * AbhayaLibreMedium (a free Times New Roman alternative)
