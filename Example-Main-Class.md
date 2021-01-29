@@ -1,19 +1,21 @@
+**Applicable Version(s): 1.0.2+**
+
 Before you get started making mods with this framework, you'll need to do the following:
 
  1. Install the client:
 	 * Get the latest release from [RichHudFramework.Client](https://github.com/ZachHembree/RichHudFramework.Client) and copy the Shared and Client folders to /{ModName}/Data/Scripts/{ModName}/RichHudFramework. That last folder isn't strictly necessary; it's just there to keep everything organized.
 	 
  2. Have the client initialized from your main class:
-	 * Add the RichHudFramework.Client namespace with a using statement and call RichHudClient.Init() on session Init. You could technically initialize the client as early as LoadData() but RichHudMaster won't respond until Init() is called.
+	 * Add the `RichHudFramework.Client` namespace with a using statement and call `RichHudClient.Init()` on session Init. You could technically initialize the client as early as LoadData() but RichHudMaster won't respond until `Init()` is called.
 	 
  3. Add RichHudMaster to your mod list:
-	 * Get a copy of the server (RichHudMaster) either by subscribing to it in the [workshop](https://steamcommunity.com/workshop/filedetails/?id=1965654081) or by pulling the [repo](https://github.com/ZachHembree/RichHudFramework.Master) and installing it manually. 
+	 * Get a copy of the Rich HUD Master either by subscribing to it in the [workshop](https://steamcommunity.com/workshop/filedetails/?id=1965654081) downloading the latest release from [GitHub](https://github.com/ZachHembree/RichHudFramework.Master/releases) and installing it manually. 
 
-	 * Once you've published your mod to the workshop you'll need to add the workshop version of the server to your mod's dependency list.
+	 * Once you've published your mod to the workshop you'll need to add the workshop version of RHM to your mod's dependency list.
 	 
 	 * Before you ask, no it doesn't matter in which order the server and your mod are loaded.
 	 
-If you're basing your main class on MySessionComponent, then it should look something like this:
+If you're basing your main class on `MySessionComponentBase`, then it should look something like this:
 ```csharp
 using RichHudFramework.Client;
 using VRage.Game;
@@ -59,6 +61,6 @@ public sealed class MainModClass : MySessionComponentBase
     }
 }
 ```
-In most cases, you wont be using the ClientReset callback; everything is automatically purged when UnloadData() is called anyway. Its primary purpose is just to let you know if it's closed unexpectedly for the reasons stated above.
+In most cases, you wont be using the ClientReset callback; everything is automatically purged when `UnloadData()` is called anyways. Its primary purpose is just to let you know if it's closed unexpectedly for the reasons stated above.
 
-If you're designing your mod to be reloadable during the game session, then you can use RichHudClient.Reset() to reset the client before reinitializing your mod.
+If you're designing your mod to be reloadable during the game session, then you can use `RichHudClient.Reset()` to reset the client before reinitializing your mod.
