@@ -1,4 +1,4 @@
-**Applicable Version(s): 1.0.2+**
+**Applicable Version(s): 0.9.9+**
 
 Before you get started making mods with this framework, you'll need to do the following:
 
