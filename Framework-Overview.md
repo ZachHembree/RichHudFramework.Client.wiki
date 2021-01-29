@@ -57,6 +57,7 @@ UI elements are organized into a tree, and each node in the tree has a parent el
    page](https://github.com/ZachHembree/RichHudFramework.Client/wiki/HUD-Spaces).
 
 **Update Methods:**
+
 Each UI Node has four update methods:
 
  1. **Layout:**
@@ -71,9 +72,10 @@ Each UI Node has four update methods:
  4. **HandleInput:**
 This is where you'll be handling input. Shocking, right? `HandleInput()` executes after `Draw()`, and like it, is affected by Z-Offset and Draw depth, but unlike it, input is updated in the reverse order such that the elements that are drawn last (and on top) have their input updated first. This gives the top-most elements the opportunity to capture the cursor first, provided you're not sharing the cursor (the default behavior).
 
-For the vast majority of use cases, Layout and HandleInput are the only methods you'll ever need to override, but it's helpful to know what the others are for if only to know when you shouldn't use them.
+For the vast majority of use cases, `Layout()` and `HandleInput()` are the only methods you'll ever need to override, but it's helpful to know what the others are for if only to know when you shouldn't use them.
 
 **Node Base Types:**
+
 These are the base types that form the basis for every element in the library:
 
  - [HudParentBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudParentBase.cs)
