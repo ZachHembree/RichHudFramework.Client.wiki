@@ -1,3 +1,4 @@
+
 To make effective use of this framework, you'll need to have a fairly decent idea of how it all fits together. The following is an overview of its most important components.
 
 ### Text Rendering:  
@@ -41,23 +42,71 @@ The text renderer allows you to specify font style, alignment, color, and text s
 ### Font Management:
 This framework allows for the addition of custom fonts. You can find the font generator and instructions for it [here](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Custom-Fonts). Custom fonts are shared by every mod using the framework. If you were so inclined, you could create a mod that was nothing more than a font pack for other mods to use.
 
-**Default fonts:**
-* Space Engineers default ("white")
+**Built-in fonts:**
+* Space Engineers
 * Monospace
 * AbhayaLibreMedium (a free Times New Roman alternative)
 * BitstreamVeraSans (a free sans serif font)
+
 ### HUD Elements:
-There are two primary types used in creating the data structure used to organize and update UI elements: IHudParent and IHudNode. IHudParent is the simplest type capable of having child elements, but cannot be parented itself whereas IHudNode, an extension of IHudParent, can be parented. Most of the time, you won't be implementing these interfaces; you'll be basing your elements on HudElementBase, an extension of HudNodeBase (an implementation of IHudNode).
+UI elements are organized into a tree, and each node in the tree has a parent element and a list of children. Depth sorting and Z-Offsets aside, the elements in this tree are updated and drawn **depth-first** such that the parent node draws, then the first child draws, and that child, in turn, updates its first child, so on and so forth.
 
-Elements occurring earlier in the hierarchy will be drawn earlier (toward the bottom) and elements that occur later will be drawn after them (toward the top). Child elements are drawn immediately after their parents, and as such, will draw on top of their parents, but not on top of elements occurring higher up and later in the hierarchy. 
+ - The **Z-Offset** property can be used to force an element and its children to draw earlier or later (affects input as well), as you might do for something like a dropdown menu in order to ensure that the dropdown's list draws in front of anything it's supposed to occlude. 
+   
+ - **Draw depth** is the change in draw order due to depth sorting caused by differences in distance from the camera between different HUD Space Nodes. This is expanded on further on the [HUD Spaces
+   page](https://github.com/ZachHembree/RichHudFramework.Client/wiki/HUD-Spaces).
 
-Input is updated in a similar manner, but with one exception: child input is updated immediately before that of their parent's. At first glance, reversing the order might seem a little odd, but in actuality it allows you to layer input in a way that is consistent with the way your UI will be drawn; you can build up input layers in the same way you'd layer visual elements.
+**Update Methods:**
+Each UI Node has four update methods:
 
-For a hud element to be drawn and updated, it must be registered to a parent element and have Visible set to true for both itself and its parent. You can draw elements manually or create your own root element, but you won't be doing that very often (if ever). Every client registered with the API will use HudMain.Root as their root element. UI elements have no default parent; if you want to register an element to HudMain.Root you need to do it manually.
+ 1. **Layout:**
+ As the name suggests, `Layout()` is used to update the Layout of the element and its child nodes, i.e. their size, position, and visibility. The order Layout is updated is depends solely on the node's position in the tree.
+ 
+ 2. **Draw:**
+ Used to immediately draw billboards. You likely won't be using this very often, if ever, but if you do need to draw your own billboards directly, this is the place to do it. The update order for this method is dependent on Z-Offset and Draw depth, in addition to the node's position in the tree.
+ 
+ 3. **InputDepth:**
+ This is primarily used to determine whether the cursor is within the element's bounds and to do depth testing to see if there are any closer elements in front before running `HandleInput()`. The update order for this method is dependent on Z-Offset and Draw depth, in addition to the node's position in the tree. You probably won't ever need to override this, but if you do, now you know what it's for.
+ 
+ 4. **HandleInput:**
+This is where you'll be handling input. Shocking, right? `HandleInput()` executes after `Draw()`, and like it, is affected by Z-Offset and Draw depth, but unlike it, input is updated in the reverse order such that the elements that are drawn last (and on top) have their input updated first. This gives the top-most elements the opportunity to capture the cursor first, provided you're not sharing the cursor (the default behavior).
+
+For the vast majority of use cases, Layout and HandleInput are the only methods you'll ever need to override, but it's helpful to know what the others are for if only to know when you shouldn't use them.
+
+**Node Base Types:**
+These are the base types that form the basis for every element in the library:
+
+ - [HudParentBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudParentBase.cs)
+The base type for every other UI element. It has no definite size, position, or parent node, but it does have properties for Visibility, Scale, and Z-Offset. Every child node is affected by these properties, but the behavior is a little different for each one:
+	 - **Visibility:** For a child node to be visible, both it and its parent must be visible.
+	 - **Scale:** A product of the parent's scale and the child node's local scale.
+	 - **Z-Offset:** A sum of the Z-Offset of its parent node and its own.
+
+	 - [HudNodeBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudNodeBase.cs)
+The simplest parent-able UI element, but like parent base, it has no definite size or position. Aside from the addition of the LocalScale property that's pretty much all there is to it.
+		 - [HudSpaceNodeBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudSpaceNodeBase.cs)
+Implements [IReadOnlyHudSpaceNode](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementInterfaces/IReadOnlyHudSpaceNode.cs) and is the base type for nodes used to define a HUD Space. A HUD Space is a coordinate space defined by a Plane-To-World matrix transform that can be used to draw UI elements in world space with arbitrary matrix transforms. You can find more details [here](https://github.com/ZachHembree/RichHudFramework.Client/wiki/HUD-Spaces).
+		 
+		 - [HudElementBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudElementBase.cs)
+			 The simplest base type with definite size and position. This is the base class for most UI elements in the library, and that's probably true of anything you might make as well.
+			 
+			 - **Size:** The dimensions of the element + padding including its current scale.			 
+			 - **Padding:** Extra spacing around the element.			 
+			 - **Origin:** The position of its parent, if the parent exists and derives from HudElementBase. Defaults to zero.			 
+			 - **Offset:** Displacement from the origin.		 
+			 - [ParentAlignment:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementEnums.cs) Enum used to determine the starting position of the element relative to its parent (inner right, outer left, etc.).
+			 - [DimAlignment:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementEnums.cs) Enum used to determine whether it should match its parent's size, on which axis, and whether to include padding.
+
+			Parent and Dim alignment are particularly useful for creating a basic layout without having to resort to manually creating your own update methods and helps simplify them when you do.
+
+			 - [WindowBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/WindowBase.cs) 
+				A basic window class that extends HudElementBase. Has a header bar, body, and border. Can be resized and dragged around using the mouse, or not, depending on the configuration.
+				
 ### Bind Management:
 The Bind Manager allows you to create custom keybinds using the MyKeys and RichHudControls enums or using the names associated with those enums. Each bind belongs to a group; binds within the same group cannot conflict with one another but binds between groups can. Key bind states can be polled using HandleInput() or by subscribing to the desired event.
 
 There is no built-in support for saving bind groups to a config file, but you can retrieve a serializable BindDefinition[] for a group, save that and later reapply it using the RegisterBinds() method.
+
 ### Settings Menu:
 A resizable and draggable windowed control panel used for configuring client mods. It's a bit like the Text HUD API's Mod Menu, but with a facelift and a bunch of new controls. Every mod gets its own root tab (disabled by default). With the hierarchy looking something like:
 
