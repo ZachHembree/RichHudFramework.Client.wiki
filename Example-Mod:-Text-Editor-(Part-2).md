@@ -1,3 +1,5 @@
+**Applicable Version(s): 0.9.9**
+
 In [part 1](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Mod:-Text-Editor-(Part-1)), we created a windowed textbox. In this part, we're going to build on that by adding a keybind to toggle the window and by adding scrollbars to our text box.
 
 #### Namespaces Used:
