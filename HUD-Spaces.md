@@ -1,4 +1,4 @@
-Every UI element in the framework is drawn using textured quads located in the game's world-space, each element associated with a **HUD Space Node**. These nodes, in turn, define 2D planes embedded in world-space that their children will are rendered to using their **Plane-To-World (PTW)** matrix transforms.
+Every UI element in the framework is drawn using textured quads located in the game's world-space, each element associated with a **HUD Space Node**. These nodes, in turn, define 2D planes embedded in world-space that their children are rendered to using their **Plane-To-World (PTW)** matrix transforms.
 
 By default, UI elements will use the Pixel-To-World transform supplied by HudMain, and as the name suggests, that transform is used to draw elements in screen space, with units in pixels and the origin at the center of the screen. Technically, nothing rendered by this framework draws in screen-space, but for the sake of brevity and clarity, that's the terminology I'll be sticking with. 
 
