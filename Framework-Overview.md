@@ -21,10 +21,10 @@ The text renderer allows you to specify font style, alignment, color, and text s
 	    ```
 
         But most of the time, you'll likely just be adding/updating a single line of text without changing the formatting. In that case, you can just set the default formatting for the element once and just pass in a regular, unformatted string.
-	```csharp
-	textElement.Format = new GlyphFormat(size: 2f, color: Color.Red);
-	textElement.Text = "Big Red Warning Text";
-	```
+	    ```csharp
+	    textElement.Format = new GlyphFormat(size: 2f, color: Color.Red);
+	    textElement.Text = "Big Red Warning Text";
+	    ```
  
 * [ITextBuilder](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/Rendering/TextBuilderInterfaces/ITextBuilder.cs): It's essentially a jagged, two-dimensional StringBuilder, but with fewer helper methods. Lines run along the X-axis, characters run along the Y-axis. Every text element in the framework is backed by one of these. Even when you're using an element's RichText property, you're using TextBuilder.
 
