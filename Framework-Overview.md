@@ -1,5 +1,6 @@
 
 
+
 To make effective use of this framework, you'll need to have a fairly decent idea of how it all fits together. The following is an overview of its most important components.
 
 ### Text Rendering:  
@@ -107,20 +108,29 @@ Implements [IReadOnlyHudSpaceNode](https://github.com/ZachHembree/RichHudFramewo
 			 - [WindowBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/WindowBase.cs) 
 				A basic window class that extends HudElementBase. Has a header bar, body, and border. Can be resized and dragged around using the mouse, or not, depending on the configuration.
 				
-### Bind Management:
-The Bind Manager allows you to create custom keybinds using the MyKeys and RichHudControls enums or using the names associated with those enums. Each bind belongs to a group; binds within the same group cannot conflict with one another but binds between groups can. Key bind states can be polled using HandleInput() or by subscribing to the desired event.
+### Key Binds:
+The Bind Manager allows for the creation of groups of unique key binds that can be easily serialized/deserialized, making it fairly effortless to implement user-configurable key binds, particularly when used in conjunction with the rebind page in the settings menu. Each bind within a group must be unique in order to function, but binds between groups do not need to be unique.
 
-There is no built-in support for saving bind groups to a config file, but you can retrieve a serializable BindDefinition[] for a group, save that and later reapply it using the RegisterBinds() method.
+ - [BindManager](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Client/UI/BindManager/BindManager.cs): Manages and updates bind groups registered by the client. Provides utilities for creating/retrieving groups and allows retrieval of supported controls.
+	 - [BindGroupInitializer](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/BindManager/BindGroupInitializer.cs): Intermediate container used to allow easier initialization of bind groups using collection-initializer syntax while also allowing you to mix and match RichHudControls and VRage.Input.MyKeys control enums.
+	 - [BindDefinition](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/BindManager/BindDefinition.cs): Serializable keybind definition. BindGroups can be initialized with a list of BindDefinitions making loading from a config file as simple as passing in the deserialized list to the desired bind group.
+	 - [BindGroup](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/BindManager/IBindGroup.cs): A named collection of unique keybinds. Any binds registered that conflict with previously registered binds will be registered as empty and will not function.
+		 - [Bind](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/BindManager/IBind.cs): A keybind whose combo is comprised of a list of controls. Input can either be polled with an update loop or you can register to the corresponding event for the relevant press event.
 
-### Settings Menu:
-A resizable and draggable windowed control panel used for configuring client mods. It's a bit like the Text HUD API's Mod Menu, but with a facelift and a bunch of new controls. Every mod gets its own root tab (disabled by default). With the hierarchy looking something like:
+			Binds must be can only be created using a BindGroup. They're not sensitive to key press order and control order is not preserved when getting/setting.
+			 - [Control](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/BindManager/IControl.cs): A named wrapper for controls provided through the Space Engineers mod API (sans gamepad).
 
-* Mod Root:
-  * Pages:
-    * ControlPages: Essentially just a vertically scrolling list of control categories.
-      * Categories: A horizontally scrolling list of controls organized into tiles.
-	      * Tiles:
-	        * Controls
-    * BindPages: Specialized control pages that can only contain bind group controls.
-      * BindGroups
-    * TextPages: Not implemented yet. These will essentially just be a scrollable text box.
+**Important:** BindGroup, Bind and Control objects returned by the Bind Manager are not tied to any specific instance of those objects, but to their corresponding **indices**. If those objects should cease to exist, or if their index changes, then the wrappers may **not** point to the correct group/bind/control if they point to a valid member at all.
+
+### Rich HUD Terminal:
+A resizable and draggable windowed control panel used for configuring client mods, designed to roughly match the style of the rest of the Space Engineers UI. It's a bit like the Text HUD API's Mod Menu, but with a facelift and a bunch of new controls.
+
+Every mod registered via the API is represented in the terminal by a ModControlRoot element, a drop-down list of terminal pages registered to the mod, using the name supplied when registering when the framework API. Every registered mod has a control root associated with it by default, but it must be **enabled** by the mod before it will be visible in the menu.
+
+At the time of writing this there are currently three types of terminal page accessible via the API:
+
+* [ControlPage](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/SettingsMenu/IControlPage.cs): A scrolling list of [control elements](https://github.com/ZachHembree/RichHudFramework.Client/tree/master/Client/UI/SettingsMenu/Controls) like sliders, text boxes, dropdown lists, etc. that can be used for mod configuration. Each terminal control is parented to a [ControlTile](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/SettingsMenu/IControlTile.cs), and that tile, in turn, is parented to a [ControlCategory](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/SettingsMenu/IControlCategory.cs), which is parented to the page.
+
+* [RebindPage](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/SettingsMenu/IRebindPage.cs): Specialized control page dedicated to rebinding controls. Simply register the bind group(s) you want to make configurable and you're good to go.
+	
+* [TextPage](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/SettingsMenu/ITextPage.cs): A scrollable, wrapped text box, with a separate header, subheader, and body controllable via RichText properties. Useful for help pages.
