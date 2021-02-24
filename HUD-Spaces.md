@@ -16,6 +16,6 @@ You can try out the CamSpaceNode in real-time in the Rich HUD Terminal by enabli
 
 ### Depth Sorting:
 
-As mentioned previously, UI elements in this framework are rendered using textured quads, semitransparent textured quads, to be specific. I mention this because of the way 3D renderers handle semitransparent geometry. Where opaque geometry occludes, semitransparent fragments have to be blended with the fragments behind them and in the correct order. Otherwise, you'd end up with semitransparent objects that draw on top of objects that should be in front of them and all sorts of unpleasant artifacts. 
+As mentioned previously, UI elements in this framework are rendered using textured quads, semitransparent textured quads, to be specific. I mention this because of the way 3D renderers handle semitransparent geometry. Where opaque geometry occludes, semitransparent fragments have to be blended with the fragments behind them and in the correct order. Otherwise, you'd end up with pieces of semitransparent geometry that appear to be in front of an object when they're actually behind it, and not necessarily with any consistency.
 
 Typically, this is corrected by sorting per-object s.t. semitransparent objects furthest are drawn first and those closest are drawn last, but in this framework, it's done per HUD Space, with the origin/translation of that space being used to calculate distance from the camera.
