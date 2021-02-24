@@ -125,7 +125,7 @@ The Bind Manager allows for the creation of groups of unique key binds that can 
 ### Rich HUD Terminal:
 A resizable and draggable windowed control panel used for configuring client mods, designed to roughly match the style of the rest of the Space Engineers UI. It's a bit like the Text HUD API's Mod Menu, but with a facelift and a bunch of new controls.
 
-Every mod registered via the API is represented in the terminal by a ModControlRoot element, a drop-down list of terminal pages registered to the mod, using the name supplied when registering when the framework API. Every registered mod has a control root associated with it by default, but it must be **enabled** by the mod before it will be visible in the menu.
+Every mod registered via the API is represented in the terminal by a [ModControlRoot](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/SettingsMenu/IModControlRoot.cs) element, a drop-down list of terminal pages registered to the mod, using the name supplied when registering when the framework API. Every registered mod has a control root associated with it by default, but it must be **enabled** by the mod before it will be visible in the menu.
 
 At the time of writing this there are currently three types of terminal page accessible via the API:
 
