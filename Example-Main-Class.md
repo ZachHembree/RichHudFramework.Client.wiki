@@ -4,6 +4,12 @@ Before you get started making mods with this framework, you'll need to do the fo
 
  1. Install the client:
 	 * Get the latest release from [RichHudFramework.Client](https://github.com/ZachHembree/RichHudFramework.Client) and copy the Shared and Client folders to /{ModName}/Data/Scripts/{ModName}/RichHudFramework. That last folder isn't strictly necessary; it's just there to keep everything organized.
+
+        There are four versions of the client: 
+        * The full version, provided in the source. If you're not sure what you need, just stick with this.
+        * MinLib: A version of the client with a reduced UI library
+        * Term: A version of the client stripped down to just the terminal
+        * Font: A version of the client stripped down to just the Font Manager
 	 
  2. Have the client initialized from your main class:
 	 * Add the `RichHudFramework.Client` namespace with a using statement and call `RichHudClient.Init()` on session Init. You could technically initialize the client as early as `LoadData()` but RichHudMaster won't respond until `Init()` is called.
