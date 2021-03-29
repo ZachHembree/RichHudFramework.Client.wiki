@@ -6,7 +6,7 @@ Before you get started making mods with this framework, you'll need to do the fo
 	 * Get the latest release from [RichHudFramework.Client](https://github.com/ZachHembree/RichHudFramework.Client) and copy the Shared and Client folders to /{ModName}/Data/Scripts/{ModName}/RichHudFramework. That last folder isn't strictly necessary; it's just there to keep everything organized.
 
         There are four versions of the client: 
-        * The **full **version, provided in the source. If you're not sure what you need, just stick with this.
+        * The **full** version, provided in the source. If you're not sure what you need, just stick with this.
         * **MinLib**: A version of the client with a reduced UI library
         * **Term**: A version of the client stripped down to just the terminal
         * **Font**: A version of the client stripped down to just the Font Manager
