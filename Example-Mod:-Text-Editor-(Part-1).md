@@ -11,7 +11,7 @@ This tutorial will be divided into the following parts:
  
  At the end of each part in this series, we will have a functional mod that can be loaded and tested in-game, and at each successive stage, we'll be adding more and more functionality. By the end of part 4, we'll have something resembling some sort of useful mod. It won't be anything you'd want to use for anything, but it's useful as a learning experience or technical demonstration.
 
-For anyone interested, you can find a copy of the finished project for each part in the series [here](repo not currently available).
+For anyone interested, you can find a copy of the finished project for each part in the series [here](https://github.com/ZachHembree/TextEditorExample).
 
 #### Namespaces Being Used:
 ```csharp
