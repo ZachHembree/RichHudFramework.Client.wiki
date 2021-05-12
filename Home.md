@@ -1,1 +1,1 @@
-This wiki is under construction. If you're looking for help on getting started with this framework, see the example links in the sidebar.
+This wiki is under construction. If you're looking for help on getting started with this framework, see the framework overview and example links in the sidebar.
