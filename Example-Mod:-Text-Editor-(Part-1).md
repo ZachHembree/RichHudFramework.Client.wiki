@@ -1,5 +1,7 @@
 **Applicable Version(s): 0.9.9**
 
+**Notice:** This tutorial is out of date and will not be updated until July.
+
 In this series, we'll be working through the implementation of a simple text editor using this framework. By the time, we've finished we'll have created a windowed text editor that will allow us to enter, edit and reformat text in just about any format the framework is capable of producing, and in doing so, I'll be introducing most, if not all, of the framework's major systems.
 
 #### Overview:
