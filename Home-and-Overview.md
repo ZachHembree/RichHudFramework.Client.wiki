@@ -1,6 +1,8 @@
-This wiki is under construction. If you're looking for help on getting started with this framework, see the framework overview and example links in the sidebar.
+Welcome to the RHF wiki! If you'd like to jump straight into implementation/usage, see the link to the example main class in the sidebar and the example mod [here](https://github.com/ZachHembree/TextEditorExample), but to get a clear idea of this framework's features and capabilities, I recommend starting with the overview below:
 
-To make effective use of this framework, you'll need to have a fairly decent idea of how it all fits together. The following is an overview of its most important components.
+
+## Framework Overview
+
 
 ### HUD Elements:
 UI elements are organized into a tree, and each node in the tree has a parent element and a list of children. Depth sorting and Z-Offsets aside, the elements in this tree are updated and drawn **depth-first** such that the parent node draws, then the first child draws, and that child, in turn, updates its first child, so on and so forth.
