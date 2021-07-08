@@ -1,4 +1,4 @@
-Welcome to the RHF wiki! If you'd like to jump straight into implementation/usage, see the link to the example main class in the sidebar and the example mod [here](https://github.com/ZachHembree/TextEditorExample), but to get a clear idea of this framework's features and capabilities, I recommend starting with the overview below:
+Welcome to the RHF wiki! If you'd like to jump straight into implementation/usage, see the link to the installation instructions in the sidebar and the example mod [here](https://github.com/ZachHembree/TextEditorExample), but to get a clear idea of this framework's features and capabilities, I recommend starting with the overview below:
 
 
 ## Framework Overview
