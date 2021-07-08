@@ -4,6 +4,6 @@
     * [Rich HUD Terminal](https://github.com/ZachHembree/RichHudFramework.Client/wiki#rich-hud-terminal)
     * [Text Renderer](https://github.com/ZachHembree/RichHudFramework.Client/wiki#text-rendering)
     * [Font Management](https://github.com/ZachHembree/RichHudFramework.Client/wiki#font-management)
-* [Installation and Mod Integration](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Main-Class)
+* [Installation and Mod Integration](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Installation-and-Mod-Integration)
 * [Custom Fonts](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Custom-Fonts)
 * [HUD Spaces](https://github.com/ZachHembree/RichHudFramework.Client/wiki/HUD-Spaces)
