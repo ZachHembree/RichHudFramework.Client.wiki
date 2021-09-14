@@ -37,7 +37,6 @@ These are the base types that form the basis for every element in the library:
  - [HudParentBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudParentBase.cs)
 The base type for every other UI element. It has no definite size, position, or parent node, but it does have properties for Visibility, Scale, and Z-Offset. Every child node is affected by these properties, but the behavior is a little different for each one:
 	 - **Visibility:** For a child node to be visible, both it and its parent must be visible.
-	 - **Scale:** A product of the parent's scale and the child node's local scale.
 	 - **Z-Offset:** A sum of the Z-Offset of its parent node and its own.
 
 	 - [HudNodeBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudNodeBase.cs)
@@ -56,6 +55,10 @@ Implements [IReadOnlyHudSpaceNode](https://github.com/ZachHembree/RichHudFramewo
 			 - **Offset:** Displacement from the origin.		 
 			 - [ParentAlignment:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementEnums.cs) Enum used to determine the starting position of the element relative to its parent (inner right, outer left, etc.).
 			 - [DimAlignment:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementEnums.cs) Enum used to determine whether it should match its parent's size, on which axis, and whether to include padding.
+			 - **UseCursor:** Boolean property that determines whether or not an element will perform bounds checking on and attempt to capture the cursor. If the cursor is captured by an element, it will not be able to be recaptured until it is either released by the capturing element or until the next frame when it resets. If `ShareCursor` is set to true, then the element will not attempt to capture the cursor, but will still perform bounds checking. Both are false by default.
+			 - **IsMousedOver:** Returns true if `UseCursor == true` and the element is currently moused over.
+			 - **IsMasking:** If set to true, then the element will act as a clipping mask on its children, meaning anything drawn outside
+the bounds of the parent will not be drawn. The `IsSelectivelyMasked` and `CanIgnoreMasking` flags can be used to override this behavior. These are all false by default.
 
 			Parent and Dim alignment are particularly useful for creating a basic layout without having to resort to manually creating your own update methods and helps simplify them when you do.
 
