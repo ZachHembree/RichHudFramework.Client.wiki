@@ -7,7 +7,7 @@ At the time of writing this, there are three types of HUD Space Node: [ScaledSpa
 If you're uncomfortable with matrix transforms or any of the other concepts discussed here, then you might want to do a little extra research. Personally, I think [LearnOpenGL](https://learnopengl.com/Getting-started/Transformations) is a great resource for this kind of stuff.
 
 
-### HUD Space Nodes:
+### Custom HUD Spaces:
 
 Each of these nodes are responsible not only for updating their PTW matrices but for calculating the position of the cursor over their planes as well as their distances from the screen at that point. This allows UI elements attached to that node to determine when they're moused over and whether or not they're occluded by other elements at that point, allowing the cursor to function regardless of the local coordinate system of that node. By default, this is handled automatically in [HudSpaceNodeBase](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudSpaceNodeBase.cs) using the inverse PTW matrix.
 
