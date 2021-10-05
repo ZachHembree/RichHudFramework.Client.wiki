@@ -4,7 +4,7 @@ Adding custom fonts to the framework is pretty trivial. Just generate the necess
 1. Generate the needed resources using the [generation tool](https://github.com/ZachHembree/RichHudFontGen). 
 2. Copy everything over from the root of the newly generated font folder to your mod's root. If you didn't set a mod name, you'll need to rename the folder at {FontName}\Data\Scripts\ModName to match the corresponding folder in your mod.
 3. Once everything's copied over, make sure you've included the FontData folder in your project and add usings for `RichHudFramework.UI.Rendering.Client` and `RichHudFramework.UI.FontData`.
-4. Register the new fonts in your [main class](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Example-Main-Class) on HudInit:
+4. Register the new fonts in your [main class](https://github.com/ZachHembree/RichHudFramework.Client/wiki/Installation-and-Mod-Integration) on HudInit:
 
 ```csharp
 using RichHudFramework.Client;
