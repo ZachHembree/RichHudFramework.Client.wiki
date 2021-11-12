@@ -35,21 +35,21 @@ For the vast majority of use cases, `Layout()` and `HandleInput()` are the only 
 These are the base types that form the basis for every element in the library:
 
  - [HudParentBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudParentBase.cs)
-The base type for every other UI element. It has no definite size, position, or parent node, but it does have properties for Visibility, Scale, and Z-Offset. Every child node is affected by these properties, but the behavior is a little different for each one:
+The base type for every other UI element. It has no definite size, position, or parent node, but it does have properties for Visibility and Z-Offset. Every child node is affected by these properties, but the behavior is a little different for each one:
 	 - **Visibility:** For a child node to be visible, both it and its parent must be visible.
 	 - **Z-Offset:** A sum of the Z-Offset of its parent node and its own.
 
 	 - [HudNodeBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudNodeBase.cs)
-The simplest parent-able UI element, but like parent base, it has no definite size or position. Aside from the addition of the LocalScale property that's pretty much all there is to it.
+The simplest parent-able UI element, but like parent base, it has no definite size or position. 
 		 - [HudSpaceNodeBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudSpaceNodeBase.cs)
 Implements [IReadOnlyHudSpaceNode](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementInterfaces/IReadOnlyHudSpaceNode.cs) and is the base type for nodes used to define a HUD Space. A HUD Space is a coordinate space defined by a Plane-To-World matrix transform that can be used to draw UI elements in world space with arbitrary matrix transforms. You can find more information about HUD Spaces [here](https://github.com/ZachHembree/RichHudFramework.Client/wiki/HUD-Spaces).
 
 			The closest parent space node in the parent tree is the one that will be used by child elements on draw.
 
 		 - [HudElementBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudElementBase.cs)
-			 The simplest base type with definite size and position. This is the base class for most UI elements in the library, and that's probably true of anything you might make as well.
+			 The simplest base type with definite size and position. This is the base class for most UI elements in the library, and that's probably true of anything you might make as well. The units used for sizing and positioning depend on the coordinate system used by the associated HUD Space. For the built-in HudMain.Root node, these units are in pixels with the origin in the center of the screen. Alternatively, HighDpiRoot, as the name suggests, is for high DPI displays and will adjust scaling to normalize scaling for resolutions > 1080p.
 			 
-			 - **Size:** The dimensions of the element + padding including its current scale.			 
+			 - **Size:** The dimensions of the element + padding			 
 			 - **Padding:** Extra spacing around the element.			 
 			 - **Origin:** The position of its parent, if the parent exists and derives from HudElementBase. Defaults to zero.			 
 			 - **Offset:** Displacement from the origin.		 
