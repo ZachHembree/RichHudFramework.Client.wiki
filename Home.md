@@ -47,7 +47,7 @@ Implements [IReadOnlyHudSpaceNode](https://github.com/ZachHembree/RichHudFramewo
 			The closest parent space node in the parent tree is the one that will be used by child elements on draw.
 
 		 - [HudElementBase:](https://github.com/ZachHembree/RichHudFramework.Client/blob/master/Shared/UI/HUD/HudElementBases/HudElementBase.cs)
-			 The simplest base type with definite size and position. This is the base class for most UI elements in the library, and that's probably true of anything you might make as well. The units used for sizing and positioning depend on the coordinate system used by the associated HUD Space. For the built-in HudMain.Root node, these units are in pixels with the origin in the center of the screen. Alternatively, HighDpiRoot, as the name suggests, is for high DPI displays and will adjust scaling to normalize scaling for resolutions > 1080p.
+			 The simplest base type with definite size and position. This is the base class for most UI elements in the library, and that's probably true of anything you might make as well. The units used for sizing and positioning depend on the coordinate system used by the associated HUD Space. For the built-in HudMain.Root node, these units are in pixels with the origin in the center of the screen. Alternatively, HighDpiRoot, as the name suggests, is for high DPI displays and is automatically updated to normalize scaling for resolutions > 1080p.
 			 
 			 - **Size:** The dimensions of the element + padding			 
 			 - **Padding:** Extra spacing around the element.			 
