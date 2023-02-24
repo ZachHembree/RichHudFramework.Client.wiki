@@ -70,3 +70,5 @@ public sealed class MainModClass : MySessionComponentBase
 In most cases, you won't be using the ClientReset callback; everything is automatically purged when `UnloadData()` is called anyways. Its primary purpose is just to let you know if it's closed unexpectedly for the reasons stated above.
 
 If you're designing your mod to be reloadable during the game session, then you can use `RichHudClient.Reset()` to reset the client before reinitializing your mod.
+
+*Important:* If your mod defines multiple session components decorated with the ```MySessionComponentDescriptor``` attribute, it's important that you initialize the client from *only one session component.* In that case, the client would be initialized by whichever component happens to init first, and the init callback will only be invoked for that component, not any of the others.
